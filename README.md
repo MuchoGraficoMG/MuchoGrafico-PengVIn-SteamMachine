@@ -88,7 +88,7 @@ Cuando termine el proceso, abre PengVIn y selecciona:
 
 Estas opciones dependerán de la compatibilidad de la versión instalada.
 
-Si PengVIn no aparece en el menú o sale GLIBC_2.44 not found, es porque
+⚠️ Si PengVIn no aparece en el menú o sale GLIBC_2.44 not found, es porque
 se compiló dentro de un contenedor (Distrobox) y hay que abrirlo desde él.
 
     Pulsa el botón Steam > Energía > Cambiar a escritorio.
