@@ -27,28 +27,28 @@ if [ "${1:-}" != "--dentro" ]; then
   fi
 fi
 
-if ! command -v rad >/dev/null; then
-  paso "Instalando Radicle (desde radicle.dev)"
-  curl -sSfL https://radicle.dev/install | sh || fin "Falló la instalación de Radicle."
-fi
-if ! rad self >/dev/null 2>&1; then
-  paso "Crea tu identidad de Radicle (un apodo y una contraseña que recuerdes)"
-  rad auth || fin "No se pudo crear la identidad."
-fi
-rad node start || echo "Aviso: el nodo no arrancó o ya estaba en marcha."
+paso "Buscando el PengVIn ya descargado"
+CARPETA=""
+for d in $(ls -dt "$HOME"/PengVIn-parche-* "$HOME"/PengVIn-base-* 2>/dev/null); do
+  [ -f "$d/crates/pengvin-vk/src/vk/host.rs" ] && { CARPETA="$d"; break; }
+done
+[ -n "$CARPETA" ] || fin "No encuentro el código de PengVIn. Usa antes pengvin-todo-en-uno.sh."
+cd "$CARPETA" || fin "No puedo entrar en $CARPETA."
+echo "$CARPETA"
 
-CARPETA="$HOME/PengVIn-parche-$(date +%Y%m%d-%H%M%S)"
-paso "Descargando PengVIn"
-rad clone --seed z6MkoD4tKh4U8QKLQi5c91QMrAPJNVKsXEmfXEWHnZN5YenP --scope followed \
-  --timeout 90s --signed-refs-feature-level parent \
-  rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b "$CARPETA" || fin "Falló la descarga."
-cd "$CARPETA" || fin "No encuentro la carpeta descargada."
-
-paso "Añadiendo el parche"
-PRINCIPAL="$(git rev-parse --abbrev-ref HEAD)"
-rad patch checkout b1dd026 || fin "No se pudo descargar el parche."
-git switch "$PRINCIPAL" || fin "No se pudo volver a la versión principal."
-git cherry-pick -n 9478b85 || fin "El parche no encaja con la versión actual. PengVIn sigue como estaba."
+paso "Añadiendo la gráfica de la Steam Machine (0x7481)"
+FICHERO="crates/pengvin-vk/src/vk/host.rs"
+YA='matches!(device, 0x744c | 0x747e | 0x7480 | 0x7481 | 0x7483)'
+ANTES='matches!(device, 0x744c | 0x747e | 0x7480 | 0x7483)'
+if grep -qF "$YA" "$FICHERO"; then
+  echo "El cambio ya estaba puesto."
+elif grep -qF "$ANTES" "$FICHERO"; then
+  sed -i 's/0x747e | 0x7480 | 0x7483)/0x747e | 0x7480 | 0x7481 | 0x7483)/' "$FICHERO"
+  grep -qF "$YA" "$FICHERO" || fin "No se pudo aplicar el cambio. PengVIn sigue como estaba."
+  echo "Cambio aplicado."
+else
+  fin "Esta versión de PengVIn ha cambiado y el ajuste no encaja. PengVIn sigue como estaba."
+fi
 
 paso "Compilando (tarda un buen rato)"
 cargo build --release --locked -p pengvin || fin "Falló la compilación. PengVIn sigue como estaba."
