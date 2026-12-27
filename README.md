@@ -123,6 +123,50 @@ Si añadiste PengVIn a Steam, tendrás que eliminar manualmente su acceso desde 
 
 ---
 
+## 🧹 PengVIn Limpieza Total
+
+Además de PengVIn App, MuchoGráfico pone a disposición de la comunidad una nueva herramienta independiente: "PengVIn-Limpieza-Total.sh"
+
+Esta aplicación está diseñada para eliminar los archivos residuales de PengVIn que puedan permanecer en SteamOS después de una desinstalación.
+
+Su objetivo es facilitar una limpieza profunda del sistema y permitir que los usuarios puedan comenzar una nueva instalación sin configuraciones anteriores que puedan provocar conflictos.
+
+### ✨ Funciones principales
+
+- 🗑️ Eliminar archivos residuales de PengVIn.
+- 🧹 Limpiar configuraciones y datos asociados.
+- 📂 Eliminar carpetas utilizadas por instalaciones anteriores.
+- 🔄 Preparar el sistema para una instalación limpia.
+- 💾 Ayudar a recuperar espacio ocupado por archivos antiguos.
+
+### 🚀 Cómo utilizar PengVIn Limpieza Total
+
+1. En Steam Machine, selecciona "Steam > Energía > Cambiar a escritorio".
+2. Descarga "PengVIn-Limpieza-Total.sh" desde la última Release.
+3. Haz clic derecho sobre el archivo descargado.
+4. Selecciona "Propiedades > Permisos".
+5. Marca la opción "Es ejecutable".
+6. Haz doble clic y selecciona "Ejecutar".
+7. Sigue las instrucciones que aparezcan en pantalla.
+
+### ⚠️ Precauciones
+
+PengVIn Limpieza Total está diseñada para eliminar archivos y configuraciones de manera más profunda que la desinstalación convencional.
+
+Antes de ejecutarla:
+
+- Realiza una copia de seguridad de tus partidas.
+- Guarda las configuraciones importantes.
+- Comprueba qué carpetas y archivos se van a eliminar.
+- Revisa el contenido del script.
+- No interrumpas el proceso mientras esté realizando operaciones.
+
+Algunos archivos eliminados podrían no recuperarse.
+
+Esta herramienta sigue siendo experimental y debe utilizarse bajo la responsabilidad de cada usuario.
+
+---
+
 ## 💾 Requisitos
 
 Antes de comenzar, recomendamos disponer de:
