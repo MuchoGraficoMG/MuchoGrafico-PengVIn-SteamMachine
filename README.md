@@ -1,6 +1,6 @@
 # 🐧 PengVIn para Steam Machine | MuchoGráfico
 
-<img width="1344" height="756" alt="Gemini_Generated_Image_6bae83fad5918fae" src="https://github.com/user-attachments/assets/f33a410e-46f3-4fd5-a79a-1cd707963b76" />
+<img width="1344" height="756" alt="MG" src="https://github.com/user-attachments/assets/c59ae352-46e5-41bc-9452-9f6b0aa07bc9" />
 
 Instaladores experimentales para facilitar la configuración de PengVIn en Steam Machine, incluyendo soporte para FSR 4, el modelo INT8 y ajustes adicionales del sistema.
 
