@@ -29,7 +29,7 @@ fi
 
 paso "Buscando el PengVIn ya descargado"
 CARPETA=""
-for d in $(ls -dt "$HOME"/PengVIn-parche-* "$HOME"/PengVIn-base-* 2>/dev/null); do
+for d in $(ls -dt "$HOME"/PengVIn-parche-* "$HOME"/PengVIn-base-* "$HOME"/PengVIn "${XDG_DATA_HOME:-$HOME/.local/share}"/PengVIn/src 2>/dev/null); do
   [ -f "$d/crates/pengvin-vk/src/vk/host.rs" ] && { CARPETA="$d"; break; }
 done
 [ -n "$CARPETA" ] || fin "No encuentro el código de PengVIn. Usa antes pengvin-todo-en-uno.sh."
