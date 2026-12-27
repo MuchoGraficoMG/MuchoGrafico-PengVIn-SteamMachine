@@ -76,18 +76,40 @@ compilar() {
   fin "No encuentro las herramientas de compilación."
 }
 
-crear_acceso() {
-  local ejecutar="" c
-  if "$BIN" --help >/dev/null 2>&1; then ejecutar="$BIN"; else
-    for c in $(distrobox list --no-color | awk -F'|' 'NR>1 {gsub(/ /,"",$2); print $2}'); do
-      distrobox enter "$c" -- "$BIN" --help >/dev/null 2>&1 && { ejecutar="$(command -v distrobox) enter $c -- $BIN"; break; }
-    done
+# Lanzador que arranca Radicle antes de abrir PengVIn, para que pueda actualizarse
+crear_lanzador() {   # $1 = contenedor (vacío si no hace falta)
+  local L="$DATOS/PengVIn/abrir.sh"
+  {
+    echo '#!/usr/bin/env bash'
+    printf 'CAJA=%q\nBIN=%q\n' "$1" "$BIN"
+    cat <<'FIN'
+export PATH="$HOME/.radicle/bin:$HOME/.cargo/bin:$PATH"
+if ! rad node status 2>/dev/null | grep -qi 'is running'; then
+  if ! rad node start </dev/null >/dev/null 2>&1; then
+    clave="$(kdialog --title PengVIn --password "Contraseña de Radicle (para poder actualizar)")" &&
+      { RAD_PASSPHRASE="$clave" rad node start >/dev/null 2>&1 || kdialog --error "No se pudo arrancar Radicle. PengVIn se abrirá, pero no podrá actualizarse."; }
   fi
-  [ -n "$ejecutar" ] || fin "PengVIn está instalado, pero no consigo abrirlo."
+fi
+[ -z "$CAJA" ] && exec "$BIN" gui
+exec distrobox enter "$CAJA" -- env "PATH=$HOME/.radicle/bin:$HOME/.cargo/bin:/usr/local/bin:/usr/bin:/bin" "$BIN" gui
+FIN
+  } > "$L"
+  chmod +x "$L"
   mkdir -p "$DATOS/applications" "$ESCRITORIO"
-  printf '[Desktop Entry]\nType=Application\nName=PengVIn (parche)\nExec=%s gui\nTerminal=false\nCategories=Game;\n' "$ejecutar" > "$ACCESO"
+  printf '[Desktop Entry]\nType=Application\nName=PengVIn (parche)\nExec=%s\nTerminal=false\nCategories=Game;\n' "$L" > "$ACCESO"
   cp "$ACCESO" "$ESCRITORIO/PengVIn.desktop"
   chmod +x "$ACCESO" "$ESCRITORIO/PengVIn.desktop"
+}
+
+crear_acceso() {
+  local c caja=""
+  if ! "$BIN" --help >/dev/null 2>&1; then
+    for c in $(distrobox list --no-color | awk -F'|' 'NR>1 {gsub(/ /,"",$2); print $2}'); do
+      distrobox enter "$c" -- "$BIN" --help >/dev/null 2>&1 && { caja="$c"; break; }
+    done
+    [ -n "$caja" ] || fin "PengVIn está instalado, pero no consigo abrirlo."
+  fi
+  crear_lanzador "$caja"
 }
 
 limpiar_antiguas() {
