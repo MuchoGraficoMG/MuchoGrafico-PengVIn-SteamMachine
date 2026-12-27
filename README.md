@@ -6,7 +6,7 @@ Instaladores experimentales para facilitar la configuración de PengVIn en Steam
 
 Este proyecto nace como una iniciativa de MuchoGráfico para ayudar a la comunidad de Steam Machine a experimentar con diferentes configuraciones gráficas y posibles mejoras de rendimiento.
 
-🌐 Web oficial: https://www.muchografico.net
+🌐 Web oficial: https://www.muchografico.net | https://www.youtube.com/@MuchoGraficoSM
 
 ## ⚠️ Aviso importante
 
