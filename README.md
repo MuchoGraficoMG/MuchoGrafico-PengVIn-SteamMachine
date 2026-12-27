@@ -88,6 +88,19 @@ Cuando termine el proceso, abre PengVIn y selecciona:
 
 Estas opciones dependerán de la compatibilidad de la versión instalada.
 
+Si PengVIn no aparece en el menú o sale GLIBC_2.44 not found, es porque
+se compiló dentro de un contenedor (Distrobox) y hay que abrirlo desde él.
+
+    Pulsa el botón Steam > Energía > Cambiar a escritorio.
+    Descarga "abrir-pengvin.sh".
+    Abre Konsole.
+    Escribe "bash", un espacio, arrastra el archivo a la ventana y pulsa Intro.
+    Se creará el acceso directo "PengVIn (parche)" en el escritorio.
+
+Abrirlo desde el modo juego
+
+En el escritorio, abre Steam > Juegos > Añadir un juego que no es de Steam a mi biblioteca > marca "PengVIn (parche)" y añádelo.
+
 ## 💾 Requisitos y consideraciones
 
 - Steam Machine.
