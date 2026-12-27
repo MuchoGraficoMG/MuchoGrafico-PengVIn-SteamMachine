@@ -2,7 +2,8 @@
 
 <img width="1344" height="756" alt="MuchoGráfico" src="https://github.com/user-attachments/assets/c59ae352-46e5-41bc-9452-9f6b0aa07bc9" />
 
-🎮 "Instala, actualiza y desinstala PengVIn con botones, sin escribir comandos."
+
+🎮 Instala, actualiza y desinstala PengVIn con botones, sin escribir comandos.
 
 PengVIn App es una herramienta experimental creada por MuchoGráfico para facilitar la instalación, actualización y desinstalación de PengVIn en Steam Machine.
 
@@ -10,7 +11,7 @@ El proyecto incorpora un ajuste específico para reconocer la GPU de Steam Machi
 
 Nuestra intención es facilitar el acceso a estas herramientas, especialmente a quienes no tienen experiencia utilizando Linux.
 
-🌐 Web oficial: https://www.muchografico.net
+🌐 Web oficial: https://www.muchografico.net 
 
 ▶️ YouTube: https://www.youtube.com/@MuchoGraficoSM
 
@@ -35,13 +36,13 @@ Ahora disponemos de una aplicación que permite gestionar PengVIn mediante boton
 - ✅ Eliminación de copias antiguas durante las actualizaciones.
 - ✅ Comprobación de compatibilidad del ajuste antes de actualizar.
 
-"PengVIn App es ahora el método recomendado para instalar y mantener PengVIn actualizado."
+PengVIn App es ahora el método recomendado para instalar y mantener PengVIn actualizado.
 
 ---
 
 ## ⚠️ Aviso importante
 
-"Este proyecto sigue siendo experimental."
+Este proyecto sigue siendo experimental.
 
 La instalación principal se ha probado en nuestra Steam Machine, pero no podemos garantizar el funcionamiento de todas las funciones y configuraciones.
 
@@ -57,7 +58,7 @@ PengVIn es un proyecto independiente y no oficial.
 
 Este repositorio no está afiliado a Rockstar Games, Take-Two Interactive ni Valve.
 
-"No se incluyen archivos de GTA VI, copias del videojuego, ROM, claves de activación ni contenido protegido por derechos de autor."
+No se incluyen archivos de GTA VI, copias del videojuego, ROM, claves de activación ni contenido protegido por derechos de autor.
 
 Cada usuario debe utilizar su propia copia legítima del juego.
 
@@ -67,11 +68,7 @@ Cada usuario debe utilizar su propia copia legítima del juego.
 
 PengVIn activa determinadas optimizaciones gráficas cuando reconoce una GPU compatible.
 
-Nuestra aplicación incorpora el identificador:
-
-"1002:7481"
-
-Este identificador se añade a la lista de GPU RDNA 3 reconocidas por PengVIn.
+Nuestra aplicación incorpora el identificador "1002:7481". Este identificador se añade a la lista de GPU RDNA 3 reconocidas por PengVIn.
 
 El objetivo es permitir la activación de optimizaciones relacionadas con:
 
@@ -81,8 +78,6 @@ El objetivo es permitir la activación de optimizaciones relacionadas con:
 - Otras optimizaciones compatibles.
 
 El ajuste está basado en una modificación propuesta por la comunidad.
-
-"⚠️ No existen mediciones suficientes que garanticen una mejora de FPS."
 
 Recomendamos comparar el rendimiento antes y después utilizando exactamente la misma zona del juego y los mismos ajustes gráficos.
 
@@ -113,7 +108,7 @@ Permite:
 
 Si una versión nueva no admite el ajuste, la aplicación solicitará confirmación antes de continuar con la instalación sin aplicarlo.
 
-"Recomendamos actualizar siempre desde PengVIn App para evitar perder el ajuste de compatibilidad."
+Recomendamos actualizar siempre desde PengVIn App para evitar perder el ajuste de compatibilidad.
 
 ### 🗑️ Desinstalar
 
@@ -122,7 +117,7 @@ Permite:
 - Enviar PengVIn y sus datos a la papelera.
 - Recuperar los archivos mientras no se vacíe la papelera.
 
-"La desinstalación no elimina el videojuego, Radicle ni Distrobox."
+La desinstalación no elimina el videojuego, Radicle ni Distrobox.
 
 Si añadiste PengVIn a Steam, tendrás que eliminar manualmente su acceso desde la biblioteca.
 
@@ -152,27 +147,17 @@ En Steam Machine:
 
 ### Paso 2. Descargar la aplicación
 
-Descarga el archivo:
-
-"PengVIn-App.sh"
-
-Desde la última versión publicada en GitHub Releases.
+Descarga el archivo "PengVIn-App.sh" desde la última versión publicada en GitHub Releases.
 
 ### Paso 3. Dar permisos de ejecución
 
-Haz clic derecho sobre el archivo descargado.
-
-Selecciona:
-
-"Propiedades > Permisos > Es ejecutable"
+Haz clic derecho sobre el archivo descargado. Selecciona: "Propiedades > Permisos > Es ejecutable"
 
 Este paso solo es necesario la primera vez.
 
 ### Paso 4. Abrir PengVIn App
 
-Haz doble clic sobre el archivo.
-
-Selecciona:
+Haz doble clic sobre el archivo. Selecciona:
 
 "Ejecutar"
 
@@ -180,9 +165,9 @@ Selecciona:
 
 La aplicación mostrará tres opciones:
 
-- 📦 Instalar.
-- 🔄 Actualizar.
-- 🗑️ Desinstalar.
+- Instalar.
+- Actualizar.
+- Desinstalar.
 
 Selecciona la operación que quieras realizar.
 
@@ -192,7 +177,7 @@ Selecciona la operación que quieras realizar.
 
 Se abrirá una ventana de texto mostrando el progreso de las operaciones.
 
-"⚠️ No cierres esta ventana hasta que finalice el proceso."
+⚠️ No cierres esta ventana hasta que finalice el proceso.
 
 Si Radicle solicita crear una identidad:
 
@@ -253,13 +238,11 @@ Si utilizas los scripts antiguos, puedes necesitar el lanzador independiente "ab
 
 ## 📂 Scripts anteriores
 
-Antes de PengVIn App, MuchoGráfico publicó tres herramientas independientes.
-
-Estos archivos permanecen disponibles para quienes prefieran utilizarlos manualmente.
+Antes de PengVIn App, MuchoGráfico publicó tres herramientas independientes. Estos archivos permanecen disponibles para quienes prefieran utilizarlos manualmente.
 
 ### 1. instalar-parche-pengvin.sh
 
-"Para usuarios que ya tienen PengVIn instalado."
+Para usuarios que ya tienen PengVIn instalado.
 
 Funciones:
 
@@ -270,7 +253,7 @@ Funciones:
 
 ### 2. pengvin-todo-en-uno.sh
 
-"Para usuarios que empiezan desde cero."
+Para usuarios que empiezan desde cero.
 
 Funciones:
 
@@ -281,7 +264,7 @@ Funciones:
 
 ### 3. abrir-pengvin.sh
 
-"Lanzador para ejecutar PengVIn desde Distrobox."
+Lanzador para ejecutar PengVIn desde Distrobox.
 
 Funciones:
 
@@ -290,7 +273,7 @@ Funciones:
 - Crear un acceso directo.
 - Abrir PengVIn desde el contenedor.
 
-"Estos scripts pertenecen a versiones anteriores. Para nuevas instalaciones recomendamos utilizar PengVIn App."
+Estos scripts pertenecen a versiones anteriores. Para nuevas instalaciones recomendamos utilizar PengVIn App.
 
 ---
 
@@ -304,11 +287,7 @@ Si tu versión de SteamOS admite el comando:
 
 ### Eliminar PengVIn
 
-Utiliza el botón "Desinstalar" de PengVIn App.
-
-Los archivos se trasladarán a la papelera.
-
-Antes de desinstalar, guarda tus partidas y configuraciones.
+Utiliza el botón "Desinstalar" de PengVIn App. Los archivos se trasladarán a la papelera. Antes de desinstalar, guarda tus partidas y configuraciones.
 
 ### Eliminar el acceso de Steam
 
@@ -340,9 +319,7 @@ Indica:
 
 Si es posible, adjunta una captura de pantalla.
 
-"No compartas contraseñas, tokens ni información personal."
-
-Si falla una descarga, prueba de nuevo más tarde o utiliza otra conexión.
+No compartas contraseñas, tokens ni información personal. Si falla una descarga, prueba de nuevo más tarde o utiliza otra conexión.
 
 ---
 
@@ -366,17 +343,9 @@ El objetivo es recopilar información real para comprobar si las modificaciones 
 
 ## 📢 Aviso legal
 
-Este proyecto tiene una finalidad informativa, técnica y experimental.
+Este proyecto tiene una finalidad informativa, técnica y experimental. PengVIn es una herramienta independiente y no oficial. MuchoGráfico no está afiliado, patrocinado ni respaldado por Rockstar Games, Take-Two Interactive o Valve.
 
-PengVIn es una herramienta independiente y no oficial.
-
-MuchoGráfico no está afiliado, patrocinado ni respaldado por Rockstar Games, Take-Two Interactive o Valve.
-
-"Este repositorio no incluye GTA VI, videojuegos comerciales, archivos protegidos, ROM, claves de activación ni enlaces a copias no autorizadas."
-
-Los usuarios deben utilizar sus propias copias legítimas.
-
-Los nombres, marcas y contenidos de terceros pertenecen a sus respectivos propietarios.
+Este repositorio no incluye GTA VI, videojuegos comerciales, archivos protegidos, ROM, claves de activación ni enlaces a copias no autorizadas. Los usuarios deben utilizar sus propias copias legítimas. Los nombres, marcas y contenidos de terceros pertenecen a sus respectivos propietarios. 
 
 MuchoGráfico no garantiza la compatibilidad, seguridad o funcionamiento de la aplicación en todos los equipos.
 
