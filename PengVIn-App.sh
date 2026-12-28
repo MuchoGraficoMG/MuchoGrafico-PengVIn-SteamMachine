@@ -3,6 +3,8 @@
 # No incluye ni descarga el juego.
 
 YO="$(readlink -f "$0")"
+# Menos tareas a la vez: la compilación gasta menos memoria
+export CARGO_BUILD_JOBS=3
 export PATH="$HOME/.cargo/bin:$HOME/.radicle/bin:$PATH"
 DATOS="${XDG_DATA_HOME:-$HOME/.local/share}"
 BIN="$DATOS/PengVIn/current/pengvin"
@@ -63,7 +65,7 @@ ajustar() {
 # Compila e instala; si aquí no hay herramientas, lo hace dentro de Distrobox
 compilar() {
   paso "Compilando e instalando (tarda un buen rato)"
-  local orden='export PATH="$HOME/.cargo/bin:$PATH"; cd "$1" && cargo build --release --locked -p pengvin && ./target/release/pengvin install'
+  local orden='export PATH="$HOME/.cargo/bin:$PATH"; export CARGO_BUILD_JOBS=3; cd "$1" && cargo build --release --locked -p pengvin && ./target/release/pengvin install'
   local prueba='export PATH="$HOME/.cargo/bin:$PATH"; command -v cargo && command -v cc && command -v git' c
   if bash -c "$prueba" >/dev/null 2>&1; then
     bash -c "$orden" _ "$DIR" || fin "Falló la compilación."; return
