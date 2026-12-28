@@ -28,6 +28,9 @@ paso() { echo; echo "=== $1 ==="; }
 conectar() {
   rad node start || echo "El nodo no arrancó o ya estaba en marcha."
   rad node connect --timeout 30s "$SEMILLA@hkm0b4ywrts.sn.mynetname.net:8776" || echo "No pude conectar; sigo intentando."
+  # Servidores públicos de Radicle, por si el del autor no responde
+  rad node connect --timeout 20s z6MkrLMMsiPWUcNPHcRajuMi9mDfYckSoJyPwwnknocNYPm7@iris.radicle.network:8776 || true
+  rad node connect --timeout 20s z6Mkmqogy2qEM2ummccUthFEaaHvyYmYBYh3dbe9W4ebScxo@rosa.radicle.network:8776 || true
 }
 
 preparar_rad() {
@@ -50,6 +53,12 @@ descargar() {
     origen=(); [ "$i" = 1 ] && origen=(--seed "$SEMILLA")
     rad clone "${origen[@]}" --scope followed --timeout 90s --signed-refs-feature-level parent "$RID" "$DIR" && return 0
     echo "Intento $i fallido."; rad node stop; conectar
+  done
+  # Último recurso: descarga por web (HTTPS) desde un servidor público
+  for origen in iris.radicle.network oak.radicle.garden rosa.radicle.network; do
+    DIR="$base-web-$origen"
+    echo "Probando la descarga web desde $origen..."
+    git clone "https://$origen/${RID#rad:}.git" "$DIR" && return 0
   done
   fin "No se pudo descargar PengVIn. Prueba más tarde o con otra red."
 }
