@@ -15,9 +15,6 @@ Nuestra intención es facilitar el acceso a estas herramientas, especialmente a 
 
 ▶️ YouTube: https://www.youtube.com/@MuchoGraficoSM
 
-Así corre PengVIn en Steam Machine con nuestra app: [![Grand Theft Auto VI en Steam Machine | FSR 4 y PengVIn | Rendimiento y Mejores Ajustes](https://youtube.com)](https://www.youtube.com/watch?v=dfEgmB7rCbA)
- (el vídeo no corre la última versión de PengVIn, en breve subiremos nuevo gameplay mostrando nuevas zonas y mejor rendimiento/mejores visuales)
-
 ---
 
 ## 🚀 Última versión: v0.3.0-beta
