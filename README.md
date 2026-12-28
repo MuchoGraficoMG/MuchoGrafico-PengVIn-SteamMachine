@@ -23,6 +23,8 @@ Esta actualización supone un cambio importante respecto a las versiones anterio
 
 Ahora disponemos de una aplicación que permite gestionar PengVIn mediante botones, sin necesidad de introducir manualmente comandos en Konsole.
 
+<img width="1344" height="756" alt="imagen" src="https://github.com/user-attachments/assets/82eb7ca0-94ff-4d5b-9212-fc4fd689c92e" />
+
 ### ✨ Principales novedades
 
 - ✅ Nueva aplicación "PengVIn-App.sh".
